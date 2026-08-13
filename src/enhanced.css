@@ -1,0 +1,64 @@
+/* Premium motion layer — Signal lead intelligence */
+:root { --signal-ease: cubic-bezier(.2,.8,.2,1); }
+#root { isolation:isolate; }
+#root > :not(.motion-layer) { position:relative; z-index:1; }
+.motion-layer { position:fixed; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+.motion-grid { position:absolute; top:-15rem; right:-14rem; width:min(74vw,62rem); aspect-ratio:1; border-radius:50%; opacity:.68; background: repeating-radial-gradient(circle,transparent 0 5.2rem,rgba(247,169,40,.08) 5.28rem 5.35rem),conic-gradient(from 40deg,transparent 0 8%,rgba(247,169,40,.075) 9%,transparent 13% 100%); animation: sig-radar 22s linear infinite; }
+.motion-grid::after { position:absolute; inset:49.7% 8%; height:1px; background:linear-gradient(90deg,transparent,rgba(247,169,40,.34),transparent); content:''; transform:rotate(-18deg); }
+.motion-orb { position:absolute; display:block; border-radius:50%; }
+.motion-orb-a { top:14%; right:20%; width:7px; height:7px; background:#f7a928; box-shadow:0 0 0 .5rem rgba(247,169,40,.04),0 0 2rem #f7a928; animation:sig-ping 3s ease-out infinite; }
+.motion-orb-b { bottom:9%; left:7%; width:36rem; height:36rem; background:radial-gradient(circle,rgba(247,169,40,.075),transparent 67%); filter:blur(2px); animation:sig-drift 12s ease-in-out infinite alternate; }
+.motion-beam { position:absolute; display:block; left:72%; top:-20%; width:clamp(5rem,18vw,18rem); height:130%; background:linear-gradient(90deg,transparent,rgba(247,169,40,.035),transparent); transform:rotate(13deg); animation:sig-beam 10s ease-in-out infinite; }
+.motion-beam-b { left:18%; animation-delay:-5s; opacity:.45; }
+.motion-particle { position:absolute; display:block; width:4px; height:4px; border-radius:50%; background:#f7a928; box-shadow:0 0 1rem rgba(247,169,40,.8); animation:sig-datum 8s ease-in-out infinite; }
+.p1{top:24%;right:31%}.p2{top:41%;right:11%;animation-delay:-2.6s}.p3{bottom:18%;left:27%;animation-delay:-5s}
+
+main { position:relative; }
+.topbar { position:sticky; z-index:8; top:10px; height:70px; margin-top:10px; padding:0 16px; border:1px solid rgba(247,243,234,.1); border-radius:14px; background:rgba(13,12,10,.7); box-shadow:0 18px 55px rgba(0,0,0,.24); backdrop-filter:blur(22px) saturate(135%); }
+.brand { display:flex; align-items:center; gap:11px; }
+.brand span { display:none; }
+.brand::before { width:38px; height:38px; border-radius:10px; background:url('/logo.svg') center/contain no-repeat; box-shadow:0 0 22px rgba(247,169,40,.18); content:''; transition:transform .5s var(--signal-ease); }
+.brand:hover::before { transform:rotate(8deg) scale(1.08); }
+.privacy { padding:8px 11px; border:1px solid rgba(123,218,114,.12); border-radius:999px; background:rgba(123,218,114,.025); }
+
+.intro { overflow:hidden; }
+.intro::before { position:absolute; right:5%; bottom:14%; width:9rem; aspect-ratio:1; border:1px solid rgba(247,169,40,.14); border-radius:50%; box-shadow:0 0 0 2rem rgba(247,169,40,.02),0 0 0 4rem rgba(247,169,40,.01); content:''; animation:sig-ping 5s ease-out infinite; }
+.intro > * { position:relative; z-index:1; animation:sig-enter .85s var(--signal-ease) backwards; }
+.intro h1 { animation-delay:.08s; text-shadow:0 24px 80px rgba(247,169,40,.12); }
+.intro-aside { animation-delay:.18s; }
+.eyebrow span:first-child { padding:5px 8px; border:1px solid rgba(247,169,40,.22); border-radius:999px; background:rgba(247,169,40,.04); }
+.text-button { position:relative; transition:color .25s ease,letter-spacing .35s var(--signal-ease); }
+.text-button:hover { color:var(--amber); letter-spacing:.12em; }
+
+.desk { position:relative; margin:2rem 0 1rem; overflow:hidden; border:1px solid rgba(247,243,234,.11); border-radius:24px; background:linear-gradient(145deg,rgba(29,27,23,.63),rgba(12,11,9,.77)); box-shadow:inset 0 1px rgba(255,255,255,.035),0 38px 110px rgba(0,0,0,.3); backdrop-filter:blur(22px) saturate(120%); animation:sig-rise .9s var(--signal-ease) .18s backwards; }
+.desk::before { position:absolute; z-index:3; top:0; left:7%; width:32%; height:1px; background:linear-gradient(90deg,transparent,var(--amber),transparent); content:''; opacity:.65; }
+.intake { background:linear-gradient(140deg,rgba(255,255,255,.018),transparent 45%); }
+.result { background:linear-gradient(155deg,rgba(247,169,40,.035),rgba(255,255,255,.012)); backdrop-filter:blur(12px); }
+.progress { position:relative; overflow:hidden; border-radius:4px; }
+.progress i::after,.signal-bar i::after { display:block; width:35%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent); content:''; animation:sig-shimmer 2.4s ease-in-out infinite; }
+input,textarea,select { transition:border-color .25s ease,background .25s ease,transform .25s var(--signal-ease); }
+input:hover,textarea:hover,select:hover { border-color:#625744; }
+input:focus,textarea:focus,select:focus { background:rgba(247,169,40,.018); transform:translateY(-1px); }
+.score strong { background:linear-gradient(145deg,#ffd991,#f7a928 72%); background-clip:text; color:transparent; filter:drop-shadow(0 10px 25px rgba(247,169,40,.16)); }
+.signal { transition:transform .3s var(--signal-ease); }
+.signal:hover { transform:translateX(4px); }
+.next-action { position:relative; overflow:hidden; border-radius:13px; box-shadow:inset 0 1px rgba(255,255,255,.03); }
+.next-action::after { position:absolute; inset:auto -20% -80% 20%; height:8rem; border-radius:50%; background:rgba(247,169,40,.065); filter:blur(26px); content:''; }
+.actions button { position:relative; overflow:hidden; border-radius:10px; transition:transform .25s var(--signal-ease),box-shadow .25s ease,border-color .25s ease; }
+.actions button:hover { transform:translateY(-2px); }
+.primary:hover { box-shadow:0 13px 32px rgba(247,169,40,.18); }
+.secondary:hover { border-color:#8b7d64; }
+
+@keyframes sig-radar { to { transform:rotate(360deg); } }
+@keyframes sig-ping { 0% { opacity:0; transform:scale(.5); } 25% { opacity:1; } 100% { opacity:0; transform:scale(1.8); } }
+@keyframes sig-drift { to { transform:translate(8rem,-5rem) scale(.8); } }
+@keyframes sig-beam { 0%,100% { opacity:.15; transform:translateX(-10vw) rotate(13deg); } 50% { opacity:.7; transform:translateX(10vw) rotate(13deg); } }
+@keyframes sig-datum { 0%,100% { opacity:.15; transform:translateY(2rem); } 50% { opacity:.8; transform:translateY(-3rem); } }
+@keyframes sig-enter { from { opacity:0; transform:translateY(30px); } }
+@keyframes sig-rise { from { opacity:0; transform:translateY(34px) scale(.985); } }
+@keyframes sig-shimmer { 0% { transform:translateX(-160%); } 100% { transform:translateX(400%); } }
+
+@media(max-width:900px){.topbar{top:6px}.motion-grid{right:-29rem;width:55rem}.desk{border-radius:18px}.result{border-left:0}}
+@media(max-width:600px){.topbar{height:62px;padding:0 10px}.brand{font-size:11px}.brand::before{width:33px;height:33px}.intro::before,.motion-beam-b{display:none}.desk{margin-top:1rem;border-radius:14px}.privacy{padding:7px;font-size:0}.privacy b{margin:0}}
+@media(prefers-reduced-motion:reduce){.motion-layer *,.intro>*,.desk,.progress i::after,.signal-bar i::after{animation:none!important}.signal:hover,.actions button:hover,input:focus,textarea:focus,select:focus{transform:none}}
+.intro>.eyebrow{position:absolute}
