@@ -2,6 +2,11 @@
 
 Turn structured prospect context into a visible fit score, signal-by-signal reasoning, and a human-reviewed next action. Project 02 in the Jamil Darwish Automation Lab.
 
+[![Verify](https://github.com/Jamilof1/ai-lead-qualifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Jamilof1/ai-lead-qualifier/actions/workflows/ci.yml)
+[View in Jamil Darwish's portfolio](https://jamildarwish.com/#automation-lab) · [MIT License](./LICENSE)
+
+![AI Lead Qualifier interface](./public/preview.png)
+
 ## Modes
 
 - **Demo:** transparent 100-point scoring runs in the browser with no account or API.
